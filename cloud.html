@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dashboard Saya</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 20px;
+        background: white;
+      }
+      h1 {
+        background: blue;
+        color: white;
+        padding: 10px;
+      }
+      .kotak {
+        border: 2px solid black;
+        padding: 10px;
+        margin: 10px 0;
+        background: #f0f0f0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid black;
+        padding: 5px;
+      }
+      th {
+        background: yellow;
+      }
+      .bar {
+        background: green;
+        color: white;
+        padding: 5px;
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📊 DASHBOARD SAYA</h1>
+
+    <div class="kotak">
+      <h3>Total Penjualan</h3>
+      <p style="font-size: 30px; font-weight: bold" id="total">Rp 0</p>
+    </div>
+
+    <div class="kotak">
+      <h3>Total Produk Terjual</h3>
+      <p style="font-size: 30px; font-weight: bold" id="terjual">0</p>
+    </div>
+
+    <div class="kotak">
+      <h3>Grafik Penjualan (per bulan)</h3>
+      <div id="grafik"></div>
+    </div>
+
+    <div class="kotak">
+      <h3>Aktivitas Terbaru</h3>
+      <table id="tabel">
+        <tr>
+          <th>Nama</th>
+          <th>Aksi</th>
+          <th>Waktu</th>
+        </tr>
+      </table>
+    </div>
+
+    <p style="color: gray">Dibuat oleh: Amatir | Data statis</p>
+
+    <script>
+      // ===== DATA =====
+      let bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"];
+      let penjualan = [30, 45, 60, 55, 80, 95];
+
+      // hitung total
+      let totalProduk = 0;
+      for (let i = 0; i < penjualan.length; i++) {
+        totalProduk = totalProduk + penjualan[i];
+      }
+
+      // total uang (harga 1 produk = 25.000)
+      let totalUang = totalProduk * 25000;
+
+      // tampilkan total
+      document.getElementById("total").innerHTML = "Rp " + totalUang;
+      document.getElementById("terjual").innerHTML = totalProduk + " produk";
+
+      // ===== GRAFIK SEDERHANA (hanya persegi panjang) =====
+      let tempatGrafik = document.getElementById("grafik");
+
+      for (let i = 0; i < bulan.length; i++) {
+        // buat teks bulan
+        let label = document.createElement("p");
+        label.innerHTML =
+          "<b>" + bulan[i] + "</b>: " + penjualan[i] + " produk";
+        tempatGrafik.appendChild(label);
+
+        // buat batang
+        let batang = document.createElement("div");
+        batang.className = "bar";
+        batang.style.width = penjualan[i] * 2 + "px"; // kali 2 biar keliatan
+        batang.innerHTML = penjualan[i];
+        tempatGrafik.appendChild(batang);
+
+        // spasi
+        let spasi = document.createElement("br");
+        tempatGrafik.appendChild(spasi);
+      }
+
+      // ===== TABEL AKTIVITAS =====
+      let dataAktivitas = [
+        { nama: "Budi", aksi: "Beli produk", waktu: "10 menit lalu" },
+        { nama: "Ani", aksi: "Daftar akun", waktu: "1 jam lalu" },
+        { nama: "Caca", aksi: "Kasih bintang 5", waktu: "3 jam lalu" },
+        { nama: "Dodi", aksi: "Lihat produk", waktu: "5 jam lalu" },
+      ];
+
+      let tabel = document.getElementById("tabel");
+
+      for (let i = 0; i < dataAktivitas.length; i++) {
+        let baris = tabel.insertRow();
+        let kolom1 = baris.insertCell(0);
+        let kolom2 = baris.insertCell(1);
+        let kolom3 = baris.insertCell(2);
+
+        kolom1.innerHTML = dataAktivitas[i].nama;
+        kolom2.innerHTML = dataAktivitas[i].aksi;
+        kolom3.innerHTML = dataAktivitas[i].waktu;
+      }
+
+      // pesan di console
+      console.log("Dashboard jalan bro!");
+    </script>
+  </body>
+</html>
